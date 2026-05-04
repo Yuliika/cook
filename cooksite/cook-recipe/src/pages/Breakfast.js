@@ -7,11 +7,11 @@ function Breakfast() {
 
   // Дані рецептів (це те саме Завдання 1 - масив об'єктів)
   const recipes = [
-    { id: 'pancake', title: 'ПАНКЕЙКИ', img: 'img/pancakes.jpg', fullTitle: 'Пишні Панкейки', ingredients: '200мл молока, 1 яйце, 1.5 склянки борошна, 2 ст.л. цукру, 1 ч.л. розпушувача.', method: 'Змішайте сухі інгредієнти, додайте молоко та яйце. Смажте на сухій сковорідці.' },
-    { id: 'shakshuka', title: 'ШАКШУКА', img: 'img/shakshuka.jpg', fullTitle: 'Шакшука', ingredients: '2 яйця, 2 помідори, перець, цибуля, спеції.', method: 'Обсмажте овочі, вбийте яйця та готуйте під кришкою.' },
-    { id: 'toast', title: 'ТОСТИ', img: 'img/toasts.jpg', fullTitle: 'Французькі тости', ingredients: 'Батон, 1 яйце, 50мл молока, кориця, мед.', method: 'Вмочіть хліб у суміш і обсмажте до золотої скоринки.' },
-    { id: 'avocado', title: 'АВОКАДО-ТОСТ', img: 'img/avocado.jpg', fullTitle: 'Авокадо-тост', ingredients: 'Хліб, авокадо, яйце пашот, лимон.', method: 'Розімніть авокадо, намажте на хліб, зверху яйце.' },
-    { id: 'granola', title: 'ГРАНОЛА', img: 'img/granola.jpg', fullTitle: 'Гранола з йогуртом', ingredients: 'Гранола, йогурт, ягоди, горіхи.', method: 'Викладіть шарами йогурт та гранолу, додайте ягоди.' }
+    { id: 'pancake', title: 'ПАНКЕЙКИ', type: 'breakfast', img: '/img/pancakes.jpg', fullTitle: 'Пишні Панкейки', ingredients: '200мл молока, 1 яйце, 1.5 склянки борошна, 2 ст.л. цукру, 1 ч.л. розпушувача.', method: 'Змішайте сухі інгредієнти, додайте молоко та яйце. Смажте на сухій сковорідці.' },
+    { id: 'shakshuka', title: 'ШАКШУКА',type: 'breakfast', img: '/img/shakshuka.jpg', fullTitle: 'Шакшука', ingredients: '2 яйця, 2 помідори, перець, цибуля, спеції.', method: 'Обсмажте овочі, вбийте яйця та готуйте під кришкою.' },
+    { id: 'toast', title: 'ТОСТИ', type: 'breakfast', img: '/img/toasts.jpg', fullTitle: 'Французькі тости', ingredients: 'Батон, 1 яйце, 50мл молока, кориця, мед.', method: 'Вмочіть хліб у суміш і обсмажте до золотої скоринки.' },
+    { id: 'avocado', title: 'АВОКАДО-ТОСТ',type: 'breakfast', img: '/img/avocado.jpg', fullTitle: 'Авокадо-тост', ingredients: 'Хліб, авокадо, яйце пашот, лимон.', method: 'Розімніть авокадо, намажте на хліб, зверху яйце.' },
+    { id: 'granola', title: 'ГРАНОЛА',type: 'breakfast', img: '/img/granola.jpg', fullTitle: 'Гранола з йогуртом', ingredients: 'Гранола, йогурт, ягоди, горіхи.', method: 'Викладіть шарами йогурт та гранолу, додайте ягоди.' }
   ];
 
   return (

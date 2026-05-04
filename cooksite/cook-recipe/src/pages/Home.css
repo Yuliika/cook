@@ -1,0 +1,169 @@
+/* Базові стилі сторінки */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/public/img/main-bg.jpg') no-repeat center/cover;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-btn {
+    background-color: #F5DEB3;
+    color: #8B5A2B;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.search-input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d2b48c;
+}
+
+/* Сітка рецептів */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.recipe-card {
+    position: relative;
+    height: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-title {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 24px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    z-index: 2;
+}
+
+.rec-tag {
+    font-size: 12px;
+    display: block;
+    color: #ffd700;
+}
+
+.recipe-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 10%;
+    width: 80%;
+    background-color: #d2b48c;
+    color: #8c7355;
+    border: none;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.recipe-btn:hover {
+    background-color: #8B5A2B;
+    color: #F5DEB3;
+}
+
+/* Модальне вікно */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #F5DEB3;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #8B5A2B;
+}
+
+/* Коментарі */
+.comments-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.comment-form input, .comment-form textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #d2b48c;
+}
+
+.comment-item {
+    border-bottom: 1px solid #d2b48c;
+    padding: 15px 0;
+}
+/* Універсальний стиль для кнопок дій */
+.action-btn {
+    display: inline-block;
+    width: 250px; /* Фіксована ширина для однаковості */
+    padding: 12px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Кнопка "Приховати коментарі" (колір футера) */
+.btn-dark-brown {
+    background-color: #8B5A2B;
+    color: #F5DEB3;
+}
+
+.btn-dark-brown:hover {
+    background-color: #5d3a1a; /* Трохи темніший при наведенні */
+    transform: translateY(-2px);
+}
+
+/* Кнопка "Зареєструватися" (світла) */
+.btn-light-beige {
+    background-color: #F5DEB3;
+    color: #8B5A2B;
+}
+
+.btn-light-beige:hover {
+    background-color: #e6cc9f;
+    transform: translateY(-2px);
+}

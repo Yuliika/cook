@@ -12,22 +12,55 @@ const AddRecipeForm = ({ onAdd }) => {
       return;
     }
 
-    // Створюємо об'єкт нового рецепту
+    // 1. Витягуємо збережений JWT-токен із пам'яті браузера
+    const token = localStorage.getItem('token');
+
+    // Створюємо об'єкт нового рецепту (як у твоєму початковому коді)
     const newRecipe = {
-      id: Date.now(), // Унікальний ID через час
       title: title.toUpperCase(),
       fullTitle: title,
-      img: 'img/default.jpg', // Стандартна картинка, якщо немає своєї
+      type: 'user-recipe', // мітка, що це власний рецепт користувача
+      img: 'img/default.jpg',
       ingredients: ingredients,
       method: method
     };
 
-    onAdd(newRecipe); // Передаємо рецепт вгору (у список)
-    
-    // Очищаємо поля
-    setTitle('');
-    setIngredients('');
-    setMethod('');
+    // 2. Робимо POST-запит до нашого сервера для збереження в SQLite
+    fetch('/api/recipes', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        // Передаємо токен у заголовках, щоб сервер знав, який користувач створює рецепт
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(newRecipe)
+    })
+    .then((res) => {
+      if (res.status === 201) {
+        return res.json();
+      } else if (res.status === 401) {
+        throw new Error("Ви не авторизовані! Будь ласка, увійдіть в акаунт або зареєструйтеся.");
+      } else {
+        throw new Error("Помилка при збереженні рецепту на сервері.");
+      }
+    })
+    .then((savedRecipe) => {
+      // Якщо сервер успішно зберіг у базу, передаємо оновлений рецепт (вже з ID від бази) вгору у список
+      if (onAdd) {
+        onAdd(savedRecipe);
+      }
+      
+      alert("Рецепт успішно збережено у ваш особистий список баз даних!");
+
+      // Очищаємо поля форми
+      setTitle('');
+      setIngredients('');
+      setMethod('');
+    })
+    .catch((err) => {
+      alert(err.message);
+      console.error("Помилка:", err);
+    });
   };
 
   return (

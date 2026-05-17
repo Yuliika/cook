@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/cook/static/css/main.63cc33cb.css",
+    "main.js": "/cook/static/js/main.c242bd38.js",
+    "static/js/453.bd3c3359.chunk.js": "/cook/static/js/453.bd3c3359.chunk.js",
+    "static/media/main-bg.jpg": "/cook/static/media/main-bg.7da6a21e5900649767ea.jpg",
+    "index.html": "/cook/index.html",
+    "main.63cc33cb.css.map": "/cook/static/css/main.63cc33cb.css.map",
+    "main.c242bd38.js.map": "/cook/static/js/main.c242bd38.js.map",
+    "453.bd3c3359.chunk.js.map": "/cook/static/js/453.bd3c3359.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.63cc33cb.css",
+    "static/js/main.c242bd38.js"
+  ]
+}

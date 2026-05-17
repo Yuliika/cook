@@ -10,7 +10,7 @@ const RecipeCard = ({ recipe, onOpen, index }) => {
       border: isEven ? "2px solid #8B5A2B" : "2px solid transparent"
     }}>
       <div className="recipe-image-container">
-        <img src={recipe.img} alt={recipe.title} className="recipe-image" />
+        <img src={recipe.img}  alt={recipe.title} className="recipe-image" />
       </div>
       <h3 className="recipe-title">
         {recipe.title} {recipe.title.length > 12 && <span className="rec-tag">(Рекомендовано)</span>}

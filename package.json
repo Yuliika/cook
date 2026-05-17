@@ -1,5 +1,9 @@
 {
   "dependencies": {
+    "firebase": "^12.12.1",
     "react-router-dom": "^7.14.2"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }

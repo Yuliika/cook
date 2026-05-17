@@ -1,33 +1,66 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Home.css';
 import RecipeCard from '../components/RecipeCard';
 import CommentList from '../components/CommentList';
 import AddRecipeForm from '../components/AddRecipeForm';
+import { db, auth } from '../firebase'; 
+import { collection, getDocs, addDoc } from "firebase/firestore";
+
 const Home = () => {
   const [filter, setFilter] = useState('all');
   const [activeModal, setActiveModal] = useState(null);
-  // Стан для пошуку
   const [searchQuery, setSearchQuery] = useState('');
-  // Стан для коментарів (початкові дані)
-  const [comments, setComments] = useState([
-    { id: 1, name: 'Марина', text: 'Спробувала приготувати сирники — вийшли дуже пухкі!' },
-    { id: 2, name: 'Андрій', text: 'Борщ — просто вогонь!' }
-  ]);
   const [showComments, setShowComments] = useState(true);
+  const [recipes, setRecipes] = useState([]);
+  const [comments, setComments] = useState([
+    { id: 1, name: 'Марина', text: 'Спробувала приготувати сирники – вийшли дуже пухкі!' },
+    { id: 2, name: 'Андрій', text: 'Борщ – просто вогонь!' }
+  ]);
 
-  const [recipes, setRecipes] = useState([
-    { id: 'sirnyky', title: 'СИРНИКИ', type: 'breakfast', img: 'img/sirniky.png', info: '500г сиру, 1 яйце, 3 ст.л. борошна...', prep: 'Змішати та обсмажити.'},
-    { id: 'crab', title: 'КРАБОВИЙ САЛАТ', type: 'cold',  img: 'img/crab.png', info: 'Крабові палички, кукурудза, яйця...', prep: 'Наріжте та заправте майонезом.'  },
-    { id: 'borch', title: 'БОРЩ', type: 'lunch', img: 'img/borch.png', info: 'М\'ясо, буряк, капуста...', prep: 'Зваріть бульйон, додайте овочі.' }
-]);
-const filteredRecipes = recipes.filter(recipe => {
-  // Перевіряємо категорію
-  const matchesCategory = filter === 'all' || recipe.type === filter;
-  // Перевіряємо пошук за назвою
-  const matchesSearch = recipe.title.toLowerCase().includes(searchQuery.toLowerCase());
-  
-  return matchesCategory && matchesSearch;
-});
+  // 1. Завантаження рецептів з бази (з фільтрацією приватних)
+  useEffect(() => {
+    const fetchRecipes = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, "recipes"));
+        const allData = querySnapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }));
+
+        const filtered = allData.filter(recipe => {
+          const isPublic = !recipe.userId; 
+          const isMine = auth.currentUser && recipe.userId === auth.currentUser.uid;
+          return isPublic || isMine;
+        });
+
+        setRecipes(filtered);
+      } catch (error) {
+        console.error("Помилка завантаження рецептів: ", error);
+      }
+    };
+
+    fetchRecipes();
+  }, [auth.currentUser]); 
+
+  // 2. Функція додавання нового рецепту в базу
+  const addNewRecipe = async (newCard) => {
+    try {
+      if (!auth.currentUser) {
+        alert("Будь ласка, увійдіть в систему!");
+        return;
+      }
+
+      const docRef = await addDoc(collection(db, "recipes"), {
+        ...newCard,
+        userId: auth.currentUser.uid
+      });
+
+      setRecipes([{ id: docRef.id, ...newCard, userId: auth.currentUser.uid }, ...recipes]);
+      alert("Рецепт додано успішно!");
+    } catch (error) {
+      console.error("Помилка додавання:", error);
+    }
+  };
 
   const handleAddComment = (e) => {
     e.preventDefault();
@@ -38,10 +71,14 @@ const filteredRecipes = recipes.filter(recipe => {
       e.target.reset();
     }
   };
-  const addNewRecipe = (newCard) => {
-    setRecipes([newCard, ...recipes]);
-  };
 
+  // 3. Логіка фільтрації кнопок та пошуку
+  const filteredRecipes = recipes.filter(recipe => {
+    const matchesCategory = filter === 'all' || recipe.type === filter;
+    const matchesSearch = recipe.title?.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+  
   return (
     <main>
       {/* Hero Section */}
@@ -61,8 +98,17 @@ const filteredRecipes = recipes.filter(recipe => {
         />
       </div>
       <section style={{ padding: '20px' }}>
+  {/* Перевіряємо: якщо є користувач (auth.currentUser), показуємо форму */}
+  {auth.currentUser ? (
     <AddRecipeForm onAdd={addNewRecipe} />
-  </section>
+  ) : (
+    /* Якщо користувача немає — показуємо підказку */
+    <div style={{ textAlign: 'center', color: '#5d4037', fontWeight: 'bold' }}>
+      <p>Авторизуйтесь у профілі, щоб мати можливість додавати власні рецепти! 👩‍🍳</p>
+    </div>
+  )}
+</section>
+
   <div className="category-filters" style={{ display: 'flex', justifyContent: 'center', gap: '15px', marginBottom: '30px' }}>
       <button 
         onClick={() => setFilter('all')} 

@@ -25,7 +25,6 @@ function App() {
           <Route path="/cold" element={<Cold />} />
           <Route path="/drinks" element={<Drinks />} />
           <Route path="/profile" element={<Profile />} />
-          {/* Тут можна додати маршрути для обідів та десертів згодом */}
         </Routes>
         <Footer />
       </div>

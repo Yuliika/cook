@@ -17,7 +17,7 @@ const Home = () => {
     { id: 2, name: 'Андрій', text: 'Борщ – просто вогонь!' }
   ]);
 
-  // 1. Завантаження рецептів з бази (з фільтрацією приватних)
+  // 1. Завантаження рецептів з бази 
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
@@ -81,7 +81,6 @@ const Home = () => {
   
   return (
     <main>
-      {/* Hero Section */}
       <section className="hero-section">
         <h1>Смак Твоїх Перемог</h1>
         <p>Найкращі домашні рецепти, перевірені часом</p>
@@ -98,11 +97,9 @@ const Home = () => {
         />
       </div>
       <section style={{ padding: '20px' }}>
-  {/* Перевіряємо: якщо є користувач (auth.currentUser), показуємо форму */}
   {auth.currentUser ? (
     <AddRecipeForm onAdd={addNewRecipe} />
   ) : (
-    /* Якщо користувача немає — показуємо підказку */
     <div style={{ textAlign: 'center', color: '#5d4037', fontWeight: 'bold' }}>
       <p>Авторизуйтесь у профілі, щоб мати можливість додавати власні рецепти! 👩‍🍳</p>
     </div>

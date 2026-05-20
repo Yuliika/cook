@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom'; // Важливо!
+import { Link } from 'react-router-dom';
 import './Header.css';
 
 const Header = () => {
@@ -14,7 +14,6 @@ const Header = () => {
           <div className="dropdown">
             <button className="dropbtn">Категорії</button>
             <div className="dropdown-content">
-              {/* Тепер використовуємо Link to="/breakfast" */}
               <Link to="/breakfast">Сніданки</Link>
               <Link to="/lunch">Обіди</Link>
               <Link to="/desserts">Десерти</Link>

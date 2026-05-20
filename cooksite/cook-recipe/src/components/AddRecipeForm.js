@@ -12,25 +12,24 @@ const AddRecipeForm = ({ onAdd }) => {
       return;
     }
 
-    // 1. Витягуємо збережений JWT-токен із пам'яті браузера
+
     const token = localStorage.getItem('token');
 
-    // Створюємо об'єкт нового рецепту (як у твоєму початковому коді)
+    // Створюємо  новий рецепт 
     const newRecipe = {
       title: title.toUpperCase(),
       fullTitle: title,
-      type: 'user-recipe', // мітка, що це власний рецепт користувача
+      type: 'user-recipe',
       img: 'img/default.jpg',
       ingredients: ingredients,
       method: method
     };
 
-    // 2. Робимо POST-запит до нашого сервера для збереження в SQLite
+    // 2. Робимо POST-запит до сервера для збереження в SQLite
     fetch('/api/recipes', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        // Передаємо токен у заголовках, щоб сервер знав, який користувач створює рецепт
         'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify(newRecipe)
@@ -45,7 +44,7 @@ const AddRecipeForm = ({ onAdd }) => {
       }
     })
     .then((savedRecipe) => {
-      // Якщо сервер успішно зберіг у базу, передаємо оновлений рецепт (вже з ID від бази) вгору у список
+      // Якщо сервер успішно зберіг у базу, передаємо оновлений рецепт вгору у список
       if (onAdd) {
         onAdd(savedRecipe);
       }

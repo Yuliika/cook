@@ -31,7 +31,7 @@ db.serialize(() => {
     img TEXT,
     ingredients TEXT,
     method TEXT,
-    userId INTEGER, -- Поле для зв'язку рецепту з конкретним користувачем
+    userId INTEGER, 
     FOREIGN KEY(userId) REFERENCES users(id)
   )`);
 });

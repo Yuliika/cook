@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import './Desserts.css';
 
 function Desserts() {
-  // Стан для керування модальним вікном
   const [modalData, setModalData] = useState(null);
 
-  // Масив об'єктів із рецептами десертів
+ 
   const recipes = [
     { id: 'tiramisu', title: 'ТІРАМІСУ', type: 'dessert', img: 'img/tiramisu.jpg', fullTitle: 'Класичне Тірамісу', ingredients: 'Савоярді, маскарпоне, кава, какао, яйця, цукор.', method: 'Збийте крем з маскарпоне. Вмочуйте печиво в каву, викладайте шарами з кремом. Посипте какао.' },
     { id: 'cheesecake', title: 'ЧИЗКЕЙК', type: 'dessert', img: 'img/cheesecake.jpg', fullTitle: 'Чизкейк Нью-Йорк', ingredients: 'Пісочне печиво, вершковий сир (Філадельфія), вершки, цукор, яйця.', method: 'Зробіть основу з печива. Змішайте сир з іншими інгредієнтами, вилийте на основу та запікайте на водяній бані.' },
@@ -37,7 +36,7 @@ function Desserts() {
         ))}
       </section>
 
-      {/* Модальне вікно (логіка з Home та Lunch) */}
+      {/* Модальне вікно */}
       {modalData && (
         <div className="modal" style={{display: 'block'}} onClick={() => setModalData(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>

@@ -1,7 +1,7 @@
 import React from 'react';
 
 const RecipeCard = ({ recipe, onOpen, index }) => {
-  // Логіка визначення кольору (як була в твоєму JS)
+
   const isEven = index % 2 === 0;
   
   return (
